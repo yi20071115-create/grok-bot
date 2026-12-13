@@ -1,0 +1,10 @@
+# Grok Bot 依赖（Python 3.12 实测兼容；Telegram/Discord 二选一安装也可）
+# 核心：OpenAI 兼容 SDK，用于调 https://api.x.ai/v1
+openai>=1.30
+python-dotenv>=1.0
+
+# Telegram 入口（python-telegram-bot v22，异步，支持 Bot API 10.0）
+python-telegram-bot>=22.0
+
+# Discord 入口（discord.py 2.x，需要 Python 3.8+，本机 3.12 可用）
+discord.py>=2.3

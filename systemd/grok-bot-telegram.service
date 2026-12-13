@@ -1,0 +1,20 @@
+# 可选：开机自启模板（Telegram 版）。使用前把两处路径改成实际值：
+#   User= 改成实际用户名；WorkingDirectory= / ExecStart= 改成 grok-bot 的实际绝对路径。
+# 安装：sudo cp grok-bot-telegram.service /etc/systemd/system/
+#       sudo systemctl daemon-reload && sudo systemctl enable --now grok-bot-telegram
+[Unit]
+Description=Grok Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=REPLACE_USER
+WorkingDirectory=/home/REPLACE_USER/workspace/grok-bot
+ExecStart=/home/REPLACE_USER/workspace/grok-bot/.venv/bin/python bot_telegram.py
+Restart=on-failure
+RestartSec=10
+EnvironmentFile=/home/REPLACE_USER/workspace/grok-bot/.env
+
+[Install]
+WantedBy=multi-user.target

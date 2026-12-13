@@ -1,0 +1,9 @@
+# 可选：需先安装 Docker。本机目前未装 Docker，默认不用它。
+services:
+  grok-bot:
+    build: .
+    env_file:
+      - .env
+    restart: unless-stopped
+    # 切换 Discord 时把 command 改成：python bot_discord.py
+    command: python bot_telegram.py
